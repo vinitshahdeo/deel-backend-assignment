@@ -4,9 +4,10 @@ const { sequelize } = require('./config/db');
 const models = require('./models');
 const { getProfile } = require('./middleware/getProfile');
 const { errorHandler } = require('./middleware/errorHandler');
+const NotFoundError = require('./errors/notFound.error');
 
 const contractsRouter = require('./routes/contracts.routes');
-const NotFoundError = require('./errors/notFound.error');
+const jobsRouter = require('./routes/jobs.routes');
 
 const app = express();
 app.use(bodyParser.json());
@@ -15,6 +16,7 @@ app.set('sequelize', sequelize);
 app.set('models', models);
 
 app.use('/contracts', contractsRouter);
+app.use('/jobs', jobsRouter);
 
 app.use((req, res, next) => {
   next(new NotFoundError('Route not found'));
