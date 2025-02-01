@@ -8,6 +8,7 @@ const NotFoundError = require('./errors/notFound.error');
 
 const contractsRouter = require('./routes/contracts.routes');
 const jobsRouter = require('./routes/jobs.routes');
+const adminRouter = require('./routes/admin.routes');
 
 const app = express();
 app.use(bodyParser.json());
@@ -15,6 +16,7 @@ app.use(getProfile);
 app.set('sequelize', sequelize);
 app.set('models', models);
 
+app.use('/admin', adminRouter);
 app.use('/contracts', contractsRouter);
 app.use('/jobs', jobsRouter);
 
