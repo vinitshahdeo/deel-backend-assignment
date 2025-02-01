@@ -1,3 +1,4 @@
+const { Transaction } = require('sequelize');
 const sequelize = require('../config/db');
 const { ContractStatus } = require('../enums/contract');
 const { ProfileType } = require('../enums/profile');
@@ -39,7 +40,7 @@ const payForJob = async (profile, jobId) => {
   }
 
   const transaction = await sequelize.transaction({
-    isolationLevel: sequelize.Transaction.ISOLATION_LEVELS.SERIALIZABLE,
+    isolationLevel: Transaction.ISOLATION_LEVELS.SERIALIZABLE,
   });
 
   const job = await Job.findOne({
