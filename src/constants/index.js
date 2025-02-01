@@ -4,4 +4,6 @@ const MODELS = {
   PROFILE: 'Profile',
 };
 
-module.exports = { MODELS };
+const DEFAULT_PORT = 3001;
+
+module.exports = { MODELS, DEFAULT_PORT };
