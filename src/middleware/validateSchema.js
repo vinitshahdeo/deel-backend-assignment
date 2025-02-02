@@ -1,3 +1,5 @@
+const { STATUS_CODES } = require('../constants');
+
 const DEFAULT_DATA_SOURCE = 'body';
 
 const validateSchema = (validations) => (req, res, next) => {
@@ -16,7 +18,7 @@ const validateSchema = (validations) => (req, res, next) => {
   });
 
   if (errors.length > 0) {
-    return res.status(400).json({ errors });
+    return res.status(STATUS_CODES.BAD_REQUEST).json({ errors });
   }
 
   return next();
