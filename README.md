@@ -104,7 +104,7 @@ Below is a list of the implemented APIs:
 
 ## 🚀 Improvements
 
-For a list of potential improvements that could be made if time permits, refer to the [IMPROVEMENTS.md](./IMPROVEMENTS.md) file.
+For a list of potential improvements that could be made if time permits, refer to the [TODO.md](./TODO.md) file.
 
 ## 👤 Author
 
