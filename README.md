@@ -6,7 +6,7 @@ This repository contains the solution for the Deel backend take-home assignment 
 
 This requires Node `v20.9.0` or above.
 
-If you use **nvm**, you can easily switch to the required Node.js version by running:
+> **Note**: If you use `nvm`, you can easily switch to the required Node.js version by running:
 
 ```bash
 nvm use
@@ -46,7 +46,7 @@ All models are defined in `src/models` directory.
 
 ## 🧪 Testing
 
-Tests are written using Jest. To run all tests, use the following command:
+Tests are written using **Jest**. To run all tests, use the following command:
 
 ```bash
 npm test
