@@ -3,7 +3,7 @@ const sequelize = require('../config/db');
 const { ContractStatus } = require('../enums/contract');
 const { ProfileType } = require('../enums/profile');
 const NotFoundError = require('../errors/notFound.error');
-const ValidationError = require('../errors/validation.error');
+const ForbiddenError = require('../errors/forbidden.error');
 const { Contract, Job, Profile } = require('../models');
 const { getProfileIdFilter } = require('../utils');
 
@@ -37,7 +37,7 @@ const payForJob = async (profile, jobId) => {
   const { id: profileId, type: profileType, balance } = profile;
 
   if (profileType !== ProfileType.CLIENT) {
-    throw new ValidationError('Only clients can pay for jobs');
+    throw new ForbiddenError('Only clients can pay for jobs');
   }
 
   const transaction = await sequelize.transaction({
@@ -46,17 +46,18 @@ const payForJob = async (profile, jobId) => {
 
   try {
     const job = await Job.findOne({
-      where: {
-        id: jobId,
-        paid: null,
-      },
+      where: { id: jobId, paid: null },
       include: [
         {
           model: Contract,
           where: { ClientId: profileId },
+          include: [
+            { model: Profile, as: 'Client' },
+            { model: Profile, as: 'Contractor' },
+          ],
         },
       ],
-      lock: transaction.LOCK.UPDATE, // Prevent other transactions from modifying this job
+      lock: transaction.LOCK.UPDATE,
       transaction,
     });
 
@@ -65,26 +66,11 @@ const payForJob = async (profile, jobId) => {
     }
 
     if (balance < job.price) {
-      throw new ValidationError('Insufficient funds');
+      throw new ForbiddenError('Insufficient funds');
     }
 
-    const client = await Profile.findOne({
-      where: {
-        id: profileId,
-        type: ProfileType.CLIENT,
-      },
-      lock: transaction.LOCK.UPDATE, // Prevent other transactions from modifying this client
-      transaction,
-    });
-
-    const contractor = await Profile.findOne({
-      where: {
-        id: job.Contract.ContractorId,
-        type: ProfileType.CONTRACTOR,
-      },
-      lock: transaction.LOCK.UPDATE, // Prevent other transactions from modifying this contractor
-      transaction,
-    });
+    const client = job.Contract.Client;
+    const contractor = job.Contract.Contractor;
 
     if (!contractor) {
       throw new NotFoundError('Contractor not found');
