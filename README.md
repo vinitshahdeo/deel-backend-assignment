@@ -1,55 +1,62 @@
-# DEEL BACKEND TASK
+# Deel Assignment Submission
 
-💫 Welcome! 🎉
+This repository contains the solution for the Deel backend take-home assignment as described in [TASK.md](./TASK.md).
 
-This backend exercise involves building a Node.js/Express.js app that will serve a REST API.
+## 📋 Prerequisite
 
-There is not a strict time limit to complete this task, but we expect that you will need to spend between 3-5 hours to meet the requirements. Make sure to submit your test only when you are confident that it meets all the requirements and you are satisfied with the quality of the project.
+This requires Node `v20.9.0` or above.
 
-## Data Models
+If you use **nvm**, you can easily switch to the required Node.js version by running:
 
-> **All models are defined in `src/model.js`**
+```bash
+nvm use
+```
+
+## 🏁 Getting Started
+
+1. Install dependencies: `npm install`
+2. Run `npm run seed` to seed the local SQLite database.
+   - **Warning: This will drop the database if it exists**.
+   - The database will be stored in a local file named `database.sqlite3`.
+3. Run `npm start` - this will start server at default port: `3001`
+
+## 📊 Data Models
+
+All models are defined in `src/models` directory.
 
 ### Profile
 
-A profile can be either a `client` or a `contractor`.  
-Clients create contracts with contractors, while contractors perform jobs for clients and get paid.  
-Each profile has a balance property.
+- A profile can be either a `client` or a `contractor`.  
+- Clients create contracts with contractors, while contractors perform jobs for clients and get paid.  
+- Each profile has a balance property.
 
 ### Contract
 
-A contract exists between a client and a contractor.  
-Contracts have 3 statuses: `new`, `in_progress`, and `terminated`.  
-Contracts are considered active only when in the `in_progress` status.  
-Contracts group jobs within them.
+- A contract exists between a client and a contractor.  
+- Contracts have 3 statuses:
+  - `new`, 
+  - `in_progress`
+  - `terminated`.  
+- Contracts are considered active only when in the `in_progress` status.  
+- Contracts group jobs within them.
 
 ### Job
 
-Contractors get paid for jobs performed under a certain contract by clients.
+- Contractors get paid for jobs performed under a certain contract by clients.
 
-## Getting Set Up
+## 🧪 Testing
 
-The exercise requires [Node.js](https://nodejs.org/en/) to be installed. We recommend using the LTS version.
+Tests are written using Jest. To run all tests, use the following command:
 
-1. Start by creating a local repository for this folder.
-2. In the repo's root directory, run `npm install` to install all dependencies.
-3. Next, run `npm run seed` to seed the local SQLite database. **Warning: This will drop the database if it exists**. The database will be stored in a local file named `database.sqlite3`.
-4. Then run `npm start` to start both the server and the React client.
+```bash
+npm test
+```
 
-❗️ **Make sure to commit all changes to the master branch!**
+## 📡 API Endpoints
 
-## Technical Notes
+Below is a list of the implemented APIs:
 
-- The server is running with [nodemon](https://nodemon.io/), which will automatically restart whenever you modify and save a file.
-- The database provider is SQLite, which will store data in a file local to your repository called `database.sqlite3`. The ORM [Sequelize](http://docs.sequelizejs.com/) is used on top of it. You should interact with Sequelize. **Please spend some time reading the Sequelize documentation before starting the exercise.**
-- To authenticate users, use the `getProfile` middleware located under `src/middleware/getProfile.js`. Users are authenticated by passing `profile_id` in the request header. Once authenticated, the user's profile will be available under `req.profile`. Ensure that only users associated with a contract can access their respective contracts.
-- The server is running on port 3001.
-
-## APIs to Implement
-
-Below is a list of the required APIs for the application.
-
-1. **_GET_** `/contracts/:id` - This API is broken 😵! It should return the contract only if it belongs to the profile making the request. Better fix that!
+1. **_GET_** `/contracts/:id` - Returns the contract only if it belongs to the profile making the request.
 
 2. **_GET_** `/contracts` - Returns a list of contracts belonging to a user (client or contractor). The list should only contain non-terminated contracts.
 
@@ -83,14 +90,16 @@ Below is a list of the required APIs for the application.
 ]
 ```
 
-## Going Above and Beyond the Requirements
+## 📝 Technical Notes
 
-Given the time expectations for this exercise, we don't expect anyone to submit anything super fancy. However, if you find yourself with extra time, any extra credit item(s) that showcase your unique strengths would be awesome! 🙌
+- The server is running with [nodemon](https://nodemon.io/), which will automatically restart whenever you modify and save a file.
+- There are minor improvements made in existing `getProfile` middleware.
+- **ESLint** is used for code formatting. Run `npm run lint` to check for linting issues. The rules are configured in `.eslintrc.js` and extend **Airbnb's** rules.
 
-For example, writing some unit tests or a simple frontend demonstrating calls to your new APIs would be great.
+## 🚀 Improvements
 
-## Submitting the Assignment
+For a list of potential improvements that could be made if time permits, refer to the [IMPROVEMENTS.md](./IMPROVEMENTS.md) file.
 
-When you've finished the assignment, zip your repo (make sure to include the .git folder) and send us the zip file.
+## 👤 Author
 
-Thank you and good luck! 🙏
+[Vinit Shahdeo](https://github.com/vinitshahdeo)
