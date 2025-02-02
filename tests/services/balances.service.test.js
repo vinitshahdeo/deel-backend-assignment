@@ -2,7 +2,7 @@ const { depositById } = require('../../src/services/balances.service');
 const { Profile, Job, sequelize } = require('../../src/models');
 const { ProfileType } = require('../../src/enums/profile');
 const NotFoundError = require('../../src/errors/notFound.error');
-const UnprocessableEntityError = require('../../src/errors/unprocessableEntity');
+const UnprocessableEntityError = require('../../src/errors/unprocessableEntity.error');
 const ForbiddenError = require('../../src/errors/forbidden.error');
 
 jest.mock('../../src/models', () => ({

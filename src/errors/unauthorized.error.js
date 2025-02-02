@@ -1,10 +1,9 @@
-const { STATUS_CODES } = require('../constants');
+const BaseError = require('./base.error');
+const { HTTP_ERRORS } = require('../constants');
 
-class UnauthorizedError extends Error {
+class UnauthorizedError extends BaseError {
   constructor(message) {
-    super(message);
-    this.name = 'Unauthorized';
-    this.statusCode = STATUS_CODES.UNAUTHORIZED;
+    super(message, HTTP_ERRORS.UNAUTHORIZED.title, HTTP_ERRORS.UNAUTHORIZED.code);
   }
 }
 

@@ -1,10 +1,9 @@
-const { STATUS_CODES } = require('../constants');
+const BaseError = require('./base.error');
+const { HTTP_ERRORS } = require('../constants');
 
-class ValidationError extends Error {
+class ValidationError extends BaseError {
   constructor(message) {
-    super(message);
-    this.name = 'InvalidInput';
-    this.statusCode = STATUS_CODES.BAD_REQUEST;
+    super(message, HTTP_ERRORS.BAD_REQUEST.title, HTTP_ERRORS.BAD_REQUEST.code);
   }
 }
 

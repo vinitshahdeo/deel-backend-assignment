@@ -1,10 +1,9 @@
-const { STATUS_CODES } = require('../constants');
+const BaseError = require('./base.error');
+const { HTTP_ERRORS } = require('../constants');
 
-class NotFoundError extends Error {
+class NotFoundError extends BaseError {
   constructor(message) {
-    super(message);
-    this.name = 'NotFoundError';
-    this.statusCode = STATUS_CODES.NOT_FOUND;
+    super(message, HTTP_ERRORS.NOT_FOUND.title, HTTP_ERRORS.NOT_FOUND.code);
   }
 }
 

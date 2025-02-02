@@ -4,7 +4,7 @@ const { Profile, Job, Contract } = require('../models');
 const NotFoundError = require('../errors/notFound.error');
 const { ProfileType } = require('../enums/profile');
 const { DEPOSIT_LIMIT_PERCENTAGE } = require('../constants');
-const UnprocessableEntityError = require('../errors/unprocessableEntity');
+const UnprocessableEntityError = require('../errors/unprocessableEntity.error');
 const ForbiddenError = require('../errors/forbidden.error');
 
 const depositById = async (userId, amount, profile) => {

@@ -1,10 +1,9 @@
-const { STATUS_CODES } = require('../constants');
+const BaseError = require('./base.error');
+const { HTTP_ERRORS } = require('../constants');
 
-class ForbiddenError extends Error {
+class ForbiddenError extends BaseError {
   constructor(message) {
-    super(message);
-    this.name = 'Forbidden';
-    this.statusCode = STATUS_CODES.FORBIDDEN;
+    super(message, HTTP_ERRORS.FORBIDDEN.title, HTTP_ERRORS.FORBIDDEN.code);
   }
 }
 

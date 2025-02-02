@@ -14,13 +14,31 @@ const DEPOSIT_LIMIT_PERCENTAGE = 0.25;
 
 const DATE_FORMAT = 'YYYY-MM-DD';
 
-const STATUS_CODES = {
-  NOT_FOUND: 404,
-  BAD_REQUEST: 400,
-  FORBIDDEN: 403,
-  UNAUTHORIZED: 401,
-  SERVER_ERROR: 500,
-  UNPROCESSABLE_ENTITY: 422,
+const HTTP_ERRORS = {
+  NOT_FOUND: {
+    code: 404,
+    title: 'Not Found',
+  },
+  BAD_REQUEST: {
+    code: 400,
+    title: 'Bad Request',
+  },
+  FORBIDDEN: {
+    code: 403,
+    title: 'Forbidden',
+  },
+  UNAUTHORIZED: {
+    code: 401,
+    title: 'Unauthorized',
+  },
+  SERVER_ERROR: {
+    code: 500,
+    title: 'Internal Server Error',
+  },
+  UNPROCESSABLE_ENTITY: {
+    code: 422,
+    title: 'Unprocessable Entity',
+  },
 };
 
 module.exports = {
@@ -29,5 +47,5 @@ module.exports = {
   DEFAULT_LIMIT,
   DATE_FORMAT,
   DEPOSIT_LIMIT_PERCENTAGE,
-  STATUS_CODES,
+  HTTP_ERRORS,
 };
