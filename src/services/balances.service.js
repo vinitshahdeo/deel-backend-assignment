@@ -12,12 +12,12 @@ const depositById = async (userId, amount, profile) => {
     isolationLevel: Transaction.SERIALIZABLE,
   });
 
-  if (userId !== profile.id) {
-    throw new ForbiddenError('You can only deposit to your own account');
-  }
-
   if (profile.type !== ProfileType.CLIENT) {
     throw new ForbiddenError('Only clients can deposit money');
+  }
+
+  if (userId !== profile.id) {
+    throw new ForbiddenError('You can only deposit to your own account');
   }
 
   try {

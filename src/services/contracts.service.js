@@ -18,7 +18,7 @@ const getAllContracts = async (profileId, profileType) => {
     ...getProfileIdFilter(profileId, profileType),
   };
 
-  return Contract.findAll({ where });
+  return Contract.findAll({ raw: true, where });
 };
 
 const getContractById = async (contractId, profileId, profileType) => {
@@ -27,7 +27,7 @@ const getContractById = async (contractId, profileId, profileType) => {
     ...getProfileIdFilter(profileId, profileType),
   };
 
-  const contract = await Contract.findOne({ where });
+  const contract = await Contract.findOne({ raw: true, where });
   if (!contract) {
     throw new NotFoundError('Contract not found');
   }
