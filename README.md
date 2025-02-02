@@ -46,7 +46,7 @@ All models are defined in `src/models` directory.
 
 ## 🧪 Testing
 
-Tests are written using **Jest**. To run all tests, use the following command:
+Tests are written using **Jest** and can be found inside `/tests` folder To run all tests, use the following command:
 
 ```bash
 npm test
