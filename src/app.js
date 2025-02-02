@@ -6,9 +6,10 @@ const { getProfile } = require('./middleware/getProfile');
 const { errorHandler } = require('./middleware/errorHandler');
 const NotFoundError = require('./errors/notFound.error');
 
-const contractsRouter = require('./routes/contracts.routes');
-const jobsRouter = require('./routes/jobs.routes');
 const adminRouter = require('./routes/admin.routes');
+const contractsRouter = require('./routes/contracts.routes');
+const balancesRouter = require('./routes/balances.routes');
+const jobsRouter = require('./routes/jobs.routes');
 
 const app = express();
 app.use(bodyParser.json());
@@ -17,6 +18,7 @@ app.set('sequelize', sequelize);
 app.set('models', models);
 
 app.use('/admin', adminRouter);
+app.use('/balances', balancesRouter);
 app.use('/contracts', contractsRouter);
 app.use('/jobs', jobsRouter);
 
