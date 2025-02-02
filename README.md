@@ -20,6 +20,59 @@ nvm use
    - The database will be stored in a local file named `database.sqlite3`.
 3. Run `npm start` - this will start server at default port: `3001`
 
+## 📁 Directory Structure
+
+```bash
+├──📁 src
+│	├──📄 app.js
+│	├──📄 server.js
+│	├──📁 utils
+│	│	├──📄 index.js
+│	├──📁 services
+│	│	├──📄 admin.service.js
+│	│	├──📄 balances.service.js
+│	│	├──📄 contracts.service.js
+│	│	├──📄 jobs.service.js
+│	├──📁 schemas
+│	│	├──📄 admin.schema.js
+│	│	├──📄 balances.schema.js
+│	│	├──📄 contracts.schema.js
+│	│	├──📄 jobs.schema.js
+│	├──📁 routes
+│	│	├──📄 admin.routes.js
+│	│	├──📄 balances.routes.js
+│	│	├──📄 contracts.routes.js
+│	│	├──📄 jobs.routes.js
+│	├──📁 models
+│	│	├──📄 contract.js
+│	│	├──📄 index.js
+│	│	├──📄 job.js
+│	│	├──📄 profile.js
+│	├──📁 middleware
+│	│	├──📄 errorHandler.js
+│	│	├──📄 getProfile.js
+│	│	├──📄 validateSchema.js
+│	├──📁 errors
+│	│	├──📄 base.error.js
+│	│	├──📄 forbidden.error.js
+│	│	├──📄 notFound.error.js
+│	│	├──📄 unauthorized.error.js
+│	│	├──📄 unprocessableEntity.error.js
+│	│	├──📄 validation.error.js
+│	├──📁 enums
+│	│	├──📄 contract.js
+│	│	├──📄 profile.js
+│	├──📁 controllers
+│	│	├──📄 admin.controller.js
+│	│	├──📄 balances.controller.js
+│	│	├──📄 contracts.controller.js
+│	│	├──📄 jobs.controller.js
+│	├──📁 constants
+│	│	├──📄 index.js
+│	├──📁 config
+│	│	├──📄 db.js
+```
+
 ## 📊 Data Models
 
 All models are defined in `src/models` directory.
@@ -45,6 +98,15 @@ All models are defined in `src/models` directory.
 - Contractors get paid for jobs performed under a certain contract by clients.
 
 ## 🧪 Testing
+
+```bash
+├──📁 test
+│	├──📁 services
+│	│	├──📄 admin.service.test.js
+│	│	├──📄 balances.service.test.js
+│	│	├──📄 contracts.service.test.js
+│	│	├──📄 jobs.service.test.js
+```
 
 Tests are written using **Jest** and can be found inside `/tests` folder To run all tests, use the following command:
 
