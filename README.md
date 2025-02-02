@@ -52,6 +52,12 @@ Tests are written using **Jest** and can be found inside `/tests` folder To run 
 npm test
 ```
 
+**Note**: To run tests with a coverage report, use the following command:
+
+```bash
+npm run test:cov
+```
+
 ## 📡 API Endpoints
 
 Below is a list of the implemented APIs:
