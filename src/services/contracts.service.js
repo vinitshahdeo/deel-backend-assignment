@@ -1,7 +1,7 @@
 const { Op } = require('sequelize');
 const { ContractStatus } = require('../enums/contract');
 const { Contract } = require('../models/contract');
-const { getIdBasedOnProfileType } = require('../utils');
+const { getProfileIdFilter } = require('../utils');
 const NotFoundError = require('../errors/notFound.error');
 
 const activeStatuses = [
@@ -15,7 +15,7 @@ const getAllContracts = async (profileId, profileType) => {
       // Using an alternative to the 'not in' operator to enhance query performance
       [Op.in]: activeStatuses,
     },
-    ...getIdBasedOnProfileType(profileId, profileType),
+    ...getProfileIdFilter(profileId, profileType),
   };
 
   return Contract.findAll({ where });
@@ -24,7 +24,7 @@ const getAllContracts = async (profileId, profileType) => {
 const getContractById = async (contractId, profileId, profileType) => {
   const where = {
     id: contractId,
-    ...getIdBasedOnProfileType(profileId, profileType),
+    ...getProfileIdFilter(profileId, profileType),
   };
 
   const contract = await Contract.findOne({ where });

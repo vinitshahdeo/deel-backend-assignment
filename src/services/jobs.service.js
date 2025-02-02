@@ -5,12 +5,12 @@ const { ProfileType } = require('../enums/profile');
 const NotFoundError = require('../errors/notFound.error');
 const ValidationError = require('../errors/validation.error');
 const { Contract, Job, Profile } = require('../models');
-const { getIdBasedOnProfileType } = require('../utils');
+const { getProfileIdFilter } = require('../utils');
 
 const getAllUnpaidJobs = async (profileId, profileType) => {
   const where = {
     status: ContractStatus.IN_PROGRESS,
-    ...getIdBasedOnProfileType(profileId, profileType),
+    ...getProfileIdFilter(profileId, profileType),
   };
 
   const jobs = await Job.findAll({

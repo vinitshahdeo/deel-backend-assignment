@@ -15,8 +15,7 @@ const getProfile = async (req, res, next) => {
     req.profile = profile;
     return next();
   } catch (error) {
-    console.error('Error fetching profile:', error);
-    return res.status(500).json({ error: 'An error occurred while fetching the profile' });
+    return res.status(500).json({ error: error.message || 'An error occurred while fetching the profile' });
   }
 };
 
