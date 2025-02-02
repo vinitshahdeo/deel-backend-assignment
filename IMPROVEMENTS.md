@@ -1,7 +1,8 @@
 The following improvements can be made:
 
-1. Implement a logging system using Winston or another logging library.
-2. Expand test coverage by writing integration tests and unit tests for utility methods.
-3. Add JSDoc comments to improve code documentation and readability.
-4. Implement idempotency in payment APIs like `POST /jobs/:job_id/pay`  to ensure safe and repeatable operations.
-5. Consider additional features like rate-limiting and pagination for APIs like `GET /contracts` and `GET /jobs/unpaid`.
+1. Implement a **logging** system using Winston or another logging library.
+2. Expand **test coverage** by writing integration tests and unit tests for utility methods.
+3. Add **JSDoc comments** to improve code documentation and readability.
+4. Implement **idempotency** in payment APIs like `POST /jobs/:job_id/pay`  to ensure safe and repeatable operations.
+5. Consider additional features like **rate-limiting** and **pagination** for APIs like `GET /contracts` and `GET /jobs/unpaid`.
+6. Create required indexes like contract's status to improve query performance
