@@ -1,7 +1,7 @@
 const Joi = require('joi');
 
 const userIdSchema = Joi.object({
-  userId: Joi.number().integer().required().description('The ID of the user making the deposit.')
+  userId: Joi.number().integer().required().description('The ID of the user making the deposit.'),
 });
 
 const depositSchema = Joi.object({
