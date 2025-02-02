@@ -5,7 +5,7 @@ const PORT = process.env.PORT || DEFAULT_PORT;
 
 async function init() {
   try {
-    app.listen(3001, () => {
+    app.listen(PORT, () => {
       console.log(`Express App Listening on Port ${PORT}`);
     });
   } catch (error) {
