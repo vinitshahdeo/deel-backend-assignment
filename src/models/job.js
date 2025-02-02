@@ -1,4 +1,4 @@
-const { Sequelize } = require('sequelize');
+const Sequelize = require('sequelize');
 const sequelize = require('../config/db');
 const { MODELS } = require('../constants');
 
@@ -28,4 +28,4 @@ Job.init(
   },
 );
 
-module.exports = { Job };
+module.exports = Job;

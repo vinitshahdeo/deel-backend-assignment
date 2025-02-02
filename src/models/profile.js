@@ -1,4 +1,4 @@
-const { Sequelize } = require('sequelize');
+const Sequelize = require('sequelize');
 const sequelize = require('../config/db');
 const { ProfileType } = require('../enums/profile');
 const { MODELS } = require('../constants');
@@ -32,4 +32,4 @@ Profile.init(
   },
 );
 
-module.exports = { Profile };
+module.exports = Profile;

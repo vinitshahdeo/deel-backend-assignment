@@ -1,6 +1,6 @@
-const { Contract } = require('./contract');
-const { Job } = require('./job');
-const { Profile } = require('./profile');
+const Profile = require('./profile');
+const Contract = require('./contract');
+const Job = require('./job');
 
 Profile.hasMany(Contract, { as: 'Contractor', foreignKey: 'ContractorId' });
 Contract.belongsTo(Profile, { as: 'Contractor' });

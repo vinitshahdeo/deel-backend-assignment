@@ -1,6 +1,6 @@
 const { Op } = require('sequelize');
 const { ContractStatus } = require('../enums/contract');
-const { Contract } = require('../models/contract');
+const { Contract } = require('../models');
 const { getProfileIdFilter } = require('../utils');
 const NotFoundError = require('../errors/notFound.error');
 

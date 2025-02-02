@@ -1,9 +1,10 @@
-const { Sequelize } = require('sequelize');
+const Sequelize = require('sequelize');
 const sequelize = require('../config/db');
 const { ContractStatus } = require('../enums/contract');
 const { MODELS } = require('../constants');
 
 class Contract extends Sequelize.Model {}
+
 Contract.init(
   {
     terms: {
@@ -24,4 +25,4 @@ Contract.init(
   },
 );
 
-module.exports = { Contract };
+module.exports = Contract;
