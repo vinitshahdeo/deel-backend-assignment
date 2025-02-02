@@ -13,7 +13,7 @@ const getAllUnpaidJobs = async (profileId, profileType) => {
     ...getProfileIdFilter(profileId, profileType),
   };
 
-  const jobs = await Job.findAll({
+  const unpaidJobs = await Job.findAll({
     where: {
       paid: null,
     },
@@ -21,15 +21,16 @@ const getAllUnpaidJobs = async (profileId, profileType) => {
       {
         model: Contract,
         where,
+        attributes: [],
       },
     ],
   });
 
-  if (!jobs.length) {
+  if (!unpaidJobs.length) {
     throw new NotFoundError('No unpaid jobs found');
   }
 
-  return jobs;
+  return unpaidJobs;
 };
 
 const payForJob = async (profile, jobId) => {
@@ -94,7 +95,11 @@ const payForJob = async (profile, jobId) => {
     await job.update({ paid: true, paymentDate: Date.now() }, { transaction });
 
     await transaction.commit();
-    return job;
+
+    return {
+      message: 'Payment successful',
+      job,
+    };
   } catch (err) {
     await transaction.rollback();
     throw err;
