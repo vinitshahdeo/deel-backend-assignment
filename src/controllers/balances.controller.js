@@ -1,13 +1,12 @@
 const { depositById } = require('../services/balances.service');
 
 const deposit = async (req, res, next) => {
-  const { userId } = req.params;
-  const { quantity } = req.body;
-  const { id: profileId } = req.profile;
+  const userId = parseInt(req.params.userId, 10);
+  const { amount } = req.body;
 
   try {
-    const client = await depositById(userId, quantity, profileId);
-    return res.json(`Successfully deposited ${quantity}, current balance: ${client.balance}`);
+    const result = await depositById(userId, amount, req.profile);
+    return res.json(result);
   } catch (err) {
     return next(err);
   }

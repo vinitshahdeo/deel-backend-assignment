@@ -1,24 +1,24 @@
 const { Transaction } = require('sequelize');
 const sequelize = require('../config/db');
-const { ContractStatus } = require('../enums/contract');
 const { Profile, Job, Contract } = require('../models');
 const NotFoundError = require('../errors/notFound.error');
-const ValidationError = require('../errors/validation.error');
 const { ProfileType } = require('../enums/profile');
 const { DEPOSIT_LIMIT_PERCENTAGE } = require('../constants');
+const UnprocessableEntityError = require('../errors/unprocessableEntity');
+const ForbiddenError = require('../errors/forbidden.error');
 
-const depositById = async (userId, quantity, profileId) => {
-  if (typeof quantity === 'undefined') {
-    throw new ValidationError('Quantity not specified');
-  }
-
-  if (typeof quantity !== 'number' || quantity <= 0) {
-    throw new ValidationError('Quantity must be a positive number');
-  }
-
+const depositById = async (userId, amount, profile) => {
   const transaction = await sequelize.transaction({
     isolationLevel: Transaction.SERIALIZABLE,
   });
+
+  if (userId !== profile.id) {
+    throw new ForbiddenError('You can only deposit to your own account');
+  }
+
+  if (profile.type !== ProfileType.CLIENT) {
+    throw new ForbiddenError('Only clients can deposit money');
+  }
 
   try {
     const client = await Profile.findOne({
@@ -35,35 +35,25 @@ const depositById = async (userId, quantity, profileId) => {
     }
 
     const totalUnpaid = await Job.sum('price', {
-      where: {
-        paid: null,
-      },
-      include: [
-        {
-          model: Contract,
-          where: { status: ContractStatus.IN_PROGRESS },
-          include: [
-            {
-              model: Profile,
-              as: 'Client',
-              where: { id: profileId },
-            },
-          ],
-        },
-      ],
+      include: [{ model: Contract, as: 'Contract', where: { ClientId: client.id } }],
+      where: { paid: null },
       transaction,
     });
 
-    const depositLimit = totalUnpaid * DEPOSIT_LIMIT_PERCENTAGE;
+    // Define maximum deposit limit as 25% of total unpaid jobs
+    const maxDepositLimit = totalUnpaid * DEPOSIT_LIMIT_PERCENTAGE;
 
-    if (quantity > depositLimit) {
-      throw new ValidationError('Cannot deposit more than 25% of your total unpaid jobs');
+    if (amount > maxDepositLimit) {
+      throw new UnprocessableEntityError('Cannot deposit more than 25% of your total unpaid jobs');
     }
 
-    await client.increment({ balance: quantity });
+    await client.increment('balance', { by: amount, transaction });
     await transaction.commit();
 
-    return client;
+    return {
+      message: 'Deposit successful',
+      balance: client.balance + amount,
+    };
   } catch (error) {
     await transaction.rollback();
     throw error;

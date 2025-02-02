@@ -1,6 +1,6 @@
 const { STATUS_CODES } = require('../constants');
 
-class ValidationError extends Error {
+class UnauthorizedError extends Error {
   constructor(message) {
     super(message);
     this.name = 'Unauthorized';
@@ -8,4 +8,4 @@ class ValidationError extends Error {
   }
 }
 
-module.exports = ValidationError;
+module.exports = UnauthorizedError;
