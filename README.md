@@ -22,7 +22,7 @@ nvm use
 
 ## 📬 Postman Collection
 
-You can use the [provided link](https://www.postman.com/restless-rocket-22186/deel/collection/6178851-305be6be-2ab7-493e-817b-955e095378e9/?action=share&creator=6178851) to import the Postman collection directly, or you can import it manually. The Postman collection file is available in the `.postman` directory. 
+You can use the [provided link](https://restless-rocket-22186.postman.co/workspace/Deel~9c12acc4-a7c0-4a0c-b756-854325215876/collection/6178851-305be6be-2ab7-493e-817b-955e095378e9?action=share&creator=6178851) to import the Postman collection directly, or you can import it manually. The Postman collection file is available in the `.postman` directory. 
 
 > Click on `Run In Postman` to quickly import into Postman.
 
@@ -177,7 +177,7 @@ Below is a list of the implemented APIs:
 - There are minor improvements made in existing `getProfile` middleware.
 - **ESLint** is used for code formatting. Run `npm run lint` to check for linting issues. The rules are configured in `.eslintrc.js` and extend **Airbnb's** rules.
 - Used **Joi** for input validation due to its comprehensive features and ease of use. However, custom in-house validation could be implemented to reduce the build size if necessary.
-- A [Postman collection](https://www.postman.com/restless-rocket-22186/deel/collection/6178851-305be6be-2ab7-493e-817b-955e095378e9/?action=share&creator=6178851) has been added, which includes a list of APIs along with examples of various responses such as 403 (Forbidden), 404 (Not Found), 422 (Unprocessable Entity), and more.
+- A [Postman collection](https://restless-rocket-22186.postman.co/workspace/Deel~9c12acc4-a7c0-4a0c-b756-854325215876/collection/6178851-305be6be-2ab7-493e-817b-955e095378e9?action=share&creator=6178851) has been added, which includes a list of APIs along with examples of various responses such as 403 (Forbidden), 404 (Not Found), 422 (Unprocessable Entity), and more.
 
 ## 🚀 Improvements
 
