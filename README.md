@@ -20,7 +20,7 @@ nvm use
    - The database will be stored in a local file named `database.sqlite3`.
 3. Run `npm start` - this will start server at default port: `3001`
 
-## Postman Collection
+## 📬 Postman Collection
 
 You can use the [provided link](https://www.postman.com/restless-rocket-22186/deel/collection/6178851-305be6be-2ab7-493e-817b-955e095378e9/?action=share&creator=6178851) to import the Postman collection directly, or you can import it manually. The Postman collection file is available in the `.postman` directory. 
 
