@@ -12,8 +12,6 @@ const DEFAULT_LIMIT = 2;
 // Maximum deposit limit percentage
 const DEPOSIT_LIMIT_PERCENTAGE = 0.25;
 
-const DATE_FORMAT = 'YYYY-MM-DD';
-
 const HTTP_ERRORS = {
   NOT_FOUND: {
     code: 404,
@@ -45,7 +43,6 @@ module.exports = {
   MODELS,
   DEFAULT_PORT,
   DEFAULT_LIMIT,
-  DATE_FORMAT,
   DEPOSIT_LIMIT_PERCENTAGE,
   HTTP_ERRORS,
 };

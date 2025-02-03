@@ -4,6 +4,7 @@ const { Contract } = require('../models');
 const { getProfileIdFilter } = require('../utils');
 const NotFoundError = require('../errors/notFound.error');
 
+// Contract statuses for non-terminated contracts
 const activeStatuses = [
   ContractStatus.NEW,
   ContractStatus.IN_PROGRESS,

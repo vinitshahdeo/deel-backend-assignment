@@ -2,6 +2,7 @@ const { HTTP_ERRORS } = require('../constants');
 
 const DEFAULT_DATA_SOURCE = 'body';
 
+// Use Joi to validate the request data against the schema
 const validateSchema = (validations) => (req, res, next) => {
   const errors = [];
 
