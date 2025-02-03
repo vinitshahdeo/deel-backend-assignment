@@ -1,0 +1,1475 @@
+{
+	"info": {
+		"_postman_id": "67c6a4e2-68d7-4f34-a6b5-d66d5e702d83",
+		"name": "Deel Assignment",
+		"description": "APIs implemented by [Vinit Shahdeo](https://github.com/vinitshahdeo) for Deel Assignment.\n\n### Profile\n\n- A profile can be either a \\`client\\` or a \\`contractor\\`.\n    \n- Clients create contracts with contractors, while contractors perform jobs for clients and get paid.\n    \n- Each profile has a balance property.\n    \n\n### Contract\n\n- A contract exists between a client and a contractor.\n    \n- Contracts have 3 statuses:\n    \n    - `new`\n        \n    - `in_progress`\n        \n    - `terminated`.\n        \n- Contracts are considered active only when in the `in_progress` status.\n    \n- Contracts group jobs within them.\n    \n\n### Job\n\n- Contractors get paid for jobs performed under a certain contract by clients.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32799255"
+	},
+	"item": [
+		{
+			"name": "Contracts",
+			"item": [
+				{
+					"name": "/contracts/:id",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "profile_id",
+								"value": "1",
+								"description": "Used for authorization",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/contracts/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"contracts",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"description": "Used for authorization",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/contracts/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"contracts",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "172"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"ac-AjHDWPHv6x/FxtNC5lw+15vrjzA\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:38:28 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"terms\": \"bla bla bla\",\n    \"status\": \"terminated\",\n    \"createdAt\": \"2025-02-02 20:18:43.171 +00:00\",\n    \"updatedAt\": \"2025-02-02 20:18:43.171 +00:00\",\n    \"ContractorId\": 5,\n    \"ClientId\": 1\n}"
+						},
+						{
+							"name": "404 Not Found",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"description": "Used for authorization",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/contracts/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"contracts",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "30"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"1e-EYVCZhM78qiGoA4rcIRBYDZsQKI\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:38:53 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"Contract not found\"\n}"
+						},
+						{
+							"name": "400 Bad Request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"description": "Used for authorization",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/contracts/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"contracts",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "34"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"22-Ifl9ESr/JUSmLW65FyKHc/7kmio\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:39:21 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"Profile ID is required\"\n}"
+						},
+						{
+							"name": "401 Unauthorized",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "11",
+										"description": "Used for authorization",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/contracts/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"contracts",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "43"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"2b-fkF1al+fCQK59+CNX5tG3aAC+3I\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:39:46 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"Unauthorized: Profile not found\"\n}"
+						}
+					]
+				},
+				{
+					"name": "/contracts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "profile_id",
+								"value": "1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/contracts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"contracts"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "2",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/contracts",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"contracts"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "349"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"15d-smCKNHovn2xzA4tlIemydazi9AU\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:40:33 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 3,\n        \"terms\": \"bla bla bla\",\n        \"status\": \"in_progress\",\n        \"createdAt\": \"2025-02-02 20:18:43.171 +00:00\",\n        \"updatedAt\": \"2025-02-02 20:18:43.171 +00:00\",\n        \"ContractorId\": 6,\n        \"ClientId\": 2\n    },\n    {\n        \"id\": 4,\n        \"terms\": \"bla bla bla\",\n        \"status\": \"in_progress\",\n        \"createdAt\": \"2025-02-02 20:18:43.172 +00:00\",\n        \"updatedAt\": \"2025-02-02 20:18:43.172 +00:00\",\n        \"ContractorId\": 7,\n        \"ClientId\": 2\n    }\n]"
+						},
+						{
+							"name": "401 Unauthorized",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "12",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/contracts",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"contracts"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "43"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"2b-fkF1al+fCQK59+CNX5tG3aAC+3I\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:40:53 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"Unauthorized: Profile not found\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Contracts related APIs:\n\n1\\. _**GET**_ `/contracts/:id` - Returns the contract only if it belongs to the profile making the request.  \n2\\. _**GET**_ `/contracts` - Returns a list of contracts belonging to a user (client or contractor). The list should only contain non-terminated contracts."
+		},
+		{
+			"name": "Jobs",
+			"item": [
+				{
+					"name": "/jobs/unpaid",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "profile_id",
+								"value": "1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/jobs/unpaid",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"jobs",
+								"unpaid"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/jobs/unpaid",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"jobs",
+										"unpaid"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "167"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"a7-GVC4L3i2fCpBshkeaCcgaKe/KXU\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:41:30 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 2,\n        \"description\": \"work\",\n        \"price\": 201,\n        \"paid\": null,\n        \"paymentDate\": null,\n        \"createdAt\": \"2025-02-02T20:18:43.172Z\",\n        \"updatedAt\": \"2025-02-02T20:18:43.172Z\",\n        \"ContractId\": 2\n    }\n]"
+						},
+						{
+							"name": "404 Not Found",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "3",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/jobs/unpaid",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"jobs",
+										"unpaid"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "32"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"20-V47nd2YhMtjac8AWg2fACfvjPSY\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:41:46 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"No unpaid jobs found\"\n}"
+						}
+					]
+				},
+				{
+					"name": "/jobs/:job_id/pay",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "profile_id",
+								"value": "1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/jobs/:job_id/pay",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"jobs",
+								":job_id",
+								"pay"
+							],
+							"variable": [
+								{
+									"key": "job_id",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/jobs/:job_id/pay",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"jobs",
+										":job_id",
+										"pay"
+									],
+									"variable": [
+										{
+											"key": "job_id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "163"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"a3-7a/JTD3yt60n/AbbnQcLc2LMvQM\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:42:24 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Payment successful\",\n    \"job\": {\n        \"id\": 1,\n        \"price\": 200,\n        \"paid\": true,\n        \"description\": \"work\",\n        \"paymentDate\": \"2025-02-03T07:42:24.902Z\",\n        \"clientId\": 1,\n        \"contractorId\": 5\n    }\n}"
+						},
+						{
+							"name": "404 Not Found",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/jobs/:job_id/pay",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"jobs",
+										":job_id",
+										"pay"
+									],
+									"variable": [
+										{
+											"key": "job_id",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "32"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"20-3HsGaAS5AOeAxep1wEpJjclHZv0\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:43:01 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"Unpaid job not found\"\n}"
+						},
+						{
+							"name": "403 Forbidden",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "5",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/jobs/:job_id/pay",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"jobs",
+										":job_id",
+										"pay"
+									],
+									"variable": [
+										{
+											"key": "job_id",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "41"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"29-knMliQfEMJz2EmHtN/mwh72rsJM\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:43:23 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"Only clients can pay for jobs\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Jobs related APIs.\n\n1. **_GET_** `/jobs/unpaid` - Get all unpaid jobs for a user (**_either_** a client or contractor), but only for **_active contracts_**.\n    \n2. **_POST_** `/jobs/:job_id/pay` - Pay for a job. A client can only pay if their balance is greater than or equal to the amount due. The payment amount should be moved from the client's balance to the contractor's balance."
+		},
+		{
+			"name": "Balances",
+			"item": [
+				{
+					"name": "/balances/deposit/:userId",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "profile_id",
+								"value": "1",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": 10\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/balances/deposit/:userId",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"balances",
+								"deposit",
+								":userId"
+							],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"amount\": 10\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/balances/deposit/:userId",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"balances",
+										"deposit",
+										":userId"
+									],
+									"variable": [
+										{
+											"key": "userId",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "46"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"2e-mi48FA7ofrIUA4OJ8MFJwD7djrk\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:45:09 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Deposit successful\",\n    \"balance\": 960\n}"
+						},
+						{
+							"name": "400 Bad Request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/balances/deposit/:userId",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"balances",
+										"deposit",
+										":userId"
+									],
+									"variable": [
+										{
+											"key": "userId",
+											"value": "2"
+										}
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "42"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"2a-1spW6TVYK+9EzBAmuKBLjun7E3A\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:44:20 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"errors\": [\n        \"Deposit amount is required.\"\n    ]\n}"
+						},
+						{
+							"name": "403 Forbidden",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"amount\": 10\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/balances/deposit/:userId",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"balances",
+										"deposit",
+										":userId"
+									],
+									"variable": [
+										{
+											"key": "userId",
+											"value": "2"
+										}
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "52"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"34-K/DxvwWL6frIcot498fDBYiqdLA\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:44:51 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"You can only deposit to your own account\"\n}"
+						},
+						{
+							"name": "422 Unprocessable Entity",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"amount\": 10000\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/balances/deposit/:userId",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"balances",
+										"deposit",
+										":userId"
+									],
+									"variable": [
+										{
+											"key": "userId",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "66"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"42-9H5dUwfcSvmk9dEX8QdjrVrWvZ4\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:45:30 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"Cannot deposit more than 25% of your total unpaid jobs\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Balance related APIs:\n\n_**POST**_ `/balances/deposit/:userId` - Deposit money into a client's balance. A client cannot deposit more than 25% of the total of jobs to pay at the time of deposit."
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "/admin/best-profession",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "profile_id",
+								"value": "1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/best-profession?start=2020-01-01&end=2025-01-31",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"best-profession"
+							],
+							"query": [
+								{
+									"key": "start",
+									"value": "2020-01-01"
+								},
+								{
+									"key": "end",
+									"value": "2025-01-31"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/admin/best-profession?start=2020-01-01&end=2025-01-31",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"admin",
+										"best-profession"
+									],
+									"query": [
+										{
+											"key": "start",
+											"value": "2020-01-01"
+										},
+										{
+											"key": "end",
+											"value": "2025-01-31"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "48"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"30-aFrQUCX8ocMDzuJ6VOPoDZjTZ8o\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:47:43 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"profession\": \"Programmer\",\n    \"totalEarnings\": 2683\n}"
+						},
+						{
+							"name": "404 Not Found",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/admin/best-profession?start=2022-01-09&end=2025-01-31",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"admin",
+										"best-profession"
+									],
+									"query": [
+										{
+											"key": "start",
+											"value": "2022-01-09"
+										},
+										{
+											"key": "end",
+											"value": "2025-01-31"
+										}
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "57"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"39-ycy8/zHLpdgrC46hMFe9opLQP1I\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:47:09 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"No paid jobs performed in that period of time\"\n}"
+						}
+					]
+				},
+				{
+					"name": "/admin/best-clients",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "profile_id",
+								"value": "1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/best-clients?start=2020-01-01&end=2025-01-01&limit=4",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"best-clients"
+							],
+							"query": [
+								{
+									"key": "start",
+									"value": "2020-01-01"
+								},
+								{
+									"key": "end",
+									"value": "2025-01-01"
+								},
+								{
+									"key": "limit",
+									"value": "4",
+									"description": "Default limit: 2"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "200 OK",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "profile_id",
+										"value": "1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/admin/best-clients?start=2020-01-01&end=2025-01-01&limit=4",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"admin",
+										"best-clients"
+									],
+									"query": [
+										{
+											"key": "start",
+											"value": "2020-01-01"
+										},
+										{
+											"key": "end",
+											"value": "2025-01-01"
+										},
+										{
+											"key": "limit",
+											"value": "4",
+											"description": "Default limit: 2"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "178"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"b2-JeT+2iYLt9YxXQKJS5/V3WXgJrU\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 03 Feb 2025 07:49:10 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 4,\n        \"fullName\": \"Ash Kethcum\",\n        \"paid\": 2020\n    },\n    {\n        \"id\": 2,\n        \"fullName\": \"Mr Robot\",\n        \"paid\": 442\n    },\n    {\n        \"id\": 1,\n        \"fullName\": \"Harry Potter\",\n        \"paid\": 442\n    },\n    {\n        \"id\": 3,\n        \"fullName\": \"John Snow\",\n        \"paid\": 200\n    }\n]"
+						}
+					]
+				}
+			],
+			"description": "Admin related APIs:\n\n1. _**GET**_ `/admin/best-profession?start=&end=` - Returns the profession that earned the most money (sum of jobs paid) for any contractor who worked within the specified time range.\n    \n2. _**GET**_ `/admin/best-clients?start=&end=&limit=` - Returns the clients who paid the most for jobs within the specified time period. The `limit` query parameter should be applied, and the default limit is 2."
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3001",
+			"type": "string"
+		}
+	]
+}
