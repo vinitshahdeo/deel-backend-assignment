@@ -5,4 +5,5 @@ The following improvements can be made:
 3. Add **JSDoc comments** to improve code documentation and readability.
 4. Implement **idempotency** in payment APIs like `POST /jobs/:job_id/pay`  to ensure safe and repeatable operations.
 5. Consider additional features like **rate-limiting** and **pagination** for APIs like `GET /contracts` and `GET /jobs/unpaid`.
-6. Create required indexes like contract's status to improve query performance
+6. Create necessary indexes, such as on the contract's status, to enhance query performance.
+7. Conduct load testing and concurrency testing to ensure the application handles high traffic and simultaneous operations correctly.

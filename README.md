@@ -163,6 +163,7 @@ Below is a list of the implemented APIs:
 - The server is running with [nodemon](https://nodemon.io/), which will automatically restart whenever you modify and save a file.
 - There are minor improvements made in existing `getProfile` middleware.
 - **ESLint** is used for code formatting. Run `npm run lint` to check for linting issues. The rules are configured in `.eslintrc.js` and extend **Airbnb's** rules.
+- Used **Joi** for input validation due to its comprehensive features and ease of use. However, custom in-house validation could be implemented to reduce the build size if necessary.
 
 ## 🚀 Improvements
 
