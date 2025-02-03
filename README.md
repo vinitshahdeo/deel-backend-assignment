@@ -28,6 +28,8 @@ You can use the [provided link](https://www.postman.com/restless-rocket-22186/de
 
 [<img src="https://run.pstmn.io/button.svg" alt="Run In Postman" style="width: 128px; height: 32px;">](https://god.gw.postman.com/run-collection/6178851-305be6be-2ab7-493e-817b-955e095378e9?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D6178851-305be6be-2ab7-493e-817b-955e095378e9%26entityType%3Dcollection%26workspaceId%3D9c12acc4-a7c0-4a0c-b756-854325215876)
 
+![Postman Collection Screenshot](assets/postman.png)
+
 
 ## 📁 Directory Structure
 
@@ -128,6 +130,8 @@ npm test
 ```bash
 npm run test:cov
 ```
+
+![Test Coverage](assets/coverage.png)
 
 ## 📡 API Endpoints
 
