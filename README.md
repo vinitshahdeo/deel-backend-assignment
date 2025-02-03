@@ -30,7 +30,6 @@ You can use the [provided link](https://restless-rocket-22186.postman.co/workspa
 
 ![Postman Collection Screenshot](assets/postman.png)
 
-
 ## 📁 Directory Structure
 
 ```bash
