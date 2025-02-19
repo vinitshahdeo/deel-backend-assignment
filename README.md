@@ -1,4 +1,5 @@
-![](https://upload.wikimedia.org/wikipedia/commons/6/6f/Deel_Logo.png)
+
+![](https://media.tekpon.com/2021/09/Deel-logo.webp)
 
 # Deel Assignment Submission
 
