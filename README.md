@@ -1,6 +1,8 @@
+![](https://upload.wikimedia.org/wikipedia/commons/6/6f/Deel_Logo.png)
+
 # Deel Assignment Submission
 
-This repository contains the solution for the Deel backend take-home assignment as described in [TASK.md](./TASK.md).
+This repository contains the Deel backend take-home assignment solution described in [TASK.md](./TASK.md).
 
 ## 📋 Prerequisite
 
@@ -18,13 +20,13 @@ nvm use
 2. Run `npm run seed` to seed the local SQLite database.
    - **Warning: This will drop the database if it exists**.
    - The database will be stored in a local file named `database.sqlite3`.
-3. Run `npm start` - this will start server at default port: `3001`
+3. Run `npm start` - this will start the server at default port: `3001`
 
 ## 📬 Postman Collection
 
 You can use the [provided link](https://restless-rocket-22186.postman.co/workspace/Deel~9c12acc4-a7c0-4a0c-b756-854325215876/collection/6178851-305be6be-2ab7-493e-817b-955e095378e9?action=share&creator=6178851) to import the Postman collection directly, or you can import it manually. The Postman collection file is available in the `.postman` directory. 
 
-> Click on `Run In Postman` to quickly import into Postman.
+> Click on `Run In Postman` to import into Postman quickly.
 
 [<img src="https://run.pstmn.io/button.svg" alt="Run In Postman" style="width: 128px; height: 32px;">](https://god.gw.postman.com/run-collection/6178851-305be6be-2ab7-493e-817b-955e095378e9?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D6178851-305be6be-2ab7-493e-817b-955e095378e9%26entityType%3Dcollection%26workspaceId%3D9c12acc4-a7c0-4a0c-b756-854325215876)
 
@@ -173,7 +175,7 @@ Below is a list of the implemented APIs:
 ## 📝 Technical Notes
 
 - The server is running with [nodemon](https://nodemon.io/), which will automatically restart whenever you modify and save a file.
-- There are minor improvements made in existing `getProfile` middleware.
+- There are minor improvements made in the existing `getProfile` middleware.
 - **ESLint** is used for code formatting. Run `npm run lint` to check for linting issues. The rules are configured in `.eslintrc.js` and extend **Airbnb's** rules.
 - Used **Joi** for input validation due to its comprehensive features and ease of use. However, custom in-house validation could be implemented to reduce the build size if necessary.
 - A [Postman collection](https://restless-rocket-22186.postman.co/workspace/Deel~9c12acc4-a7c0-4a0c-b756-854325215876/collection/6178851-305be6be-2ab7-493e-817b-955e095378e9?action=share&creator=6178851) has been added, which includes a list of APIs along with examples of various responses such as 403 (Forbidden), 404 (Not Found), 422 (Unprocessable Entity), and more.
